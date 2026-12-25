@@ -1,0 +1,53 @@
+version: "3"
+
+vars:
+  GO_PKGS: ./pkg/...
+
+env:
+  GOWORK: "off"
+
+tasks:
+  default:
+    desc: List Security Concierge tasks
+    silent: true
+    cmds:
+      - go tool task --list
+
+  secret-scan:
+    desc: Scan the repository for secrets with Gitleaks
+    summary: Runs the pinned Gitleaks tool from go.mod.
+    cmds:
+      - go tool gitleaks detect --source . --redact --no-banner --no-color
+
+  vuln-scan:
+    desc: Scan the repository for known vulnerabilities with OSV-Scanner
+    summary: Runs the pinned OSV-Scanner tool from go.mod against source manifests. Uses a relative path so Windows runners can scan.
+    cmds:
+      - go tool osv-scanner scan source --recursive .
+
+  ci:
+    desc: Run the shared secret and vulnerability scans
+    summary: Local twin of CI. Runs Gitleaks, then OSV-Scanner.
+    cmds:
+      - task: secret-scan
+      - task: vuln-scan
+
+  format:
+    desc: Format Go sources with gofumpt
+    cmds:
+      - go tool gofumpt -w ./pkg
+
+  lint:
+    desc: Run golangci-lint
+    cmds:
+      - go tool golangci-lint run --timeout 5m {{.GO_PKGS}}
+
+  vet:
+    desc: Run go vet
+    cmds:
+      - go vet {{.GO_PKGS}}
+
+  test:
+    desc: Run unit tests
+    cmds:
+      - go test {{.GO_PKGS}}
