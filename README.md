@@ -1,6 +1,6 @@
 # Security Concierge
 
-Standalone Go module for repository security scans. It follows the same pattern as Process Concierge, Runner Concierge, and GitValet: its own behaviorengineering repository, not a Majordomo provider.
+Standalone Go module for repository security scans.
 
 It pins Gitleaks 8.30.1 and OSV-Scanner 2.8.1 in `go.mod`, runs them through Go Task, and stays free of PowerShell, bash, and Docker so the same jobs can run on Windows and other hosts.
 
@@ -40,3 +40,7 @@ go get -tool github.com/google/osv-scanner/v2/cmd/osv-scanner
 4. On a Windows runner, run `go tool task ci`.
 
 Keep the Gitleaks and OSV-Scanner pins current when those tools publish a new release.
+
+## Licence
+
+Apache 2.0. See [LICENSE](LICENSE).
