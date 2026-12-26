@@ -1,4 +1,4 @@
-// Package scan runs the pinned Gitleaks and OSV-Scanner tools without a shell.
+// Package scan runs the pinned Gitleaks, OSV-Scanner and Opengrep tools without a shell.
 package scan
 
 import (
@@ -16,6 +16,15 @@ func Secrets(ctx context.Context, dir string) error {
 // Vulns scans dir for known vulnerabilities with the pinned OSV-Scanner tool.
 func Vulns(ctx context.Context, dir string) error {
 	return run(ctx, dir, "osv-scanner", "scan", "source", "--recursive", ".")
+}
+
+// Code scans dir for risky code with the pinned Opengrep tool, using the rules at
+// the given path. This module ships no rules. Any finding is an error.
+func Code(ctx context.Context, dir, rules string) error {
+	if rules == "" {
+		return fmt.Errorf("opengrep scan: a rules path is required")
+	}
+	return run(ctx, dir, "opengrep", "scan", "--error", "--config", rules, ".")
 }
 
 // CI runs the secret scan, then the vulnerability scan.

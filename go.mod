@@ -3,12 +3,15 @@ module github.com/behaviorengineering/securityconcierge
 go 1.27.3
 
 tool (
+	github.com/behaviorengineering/securityconcierge/cmd/opengrep
 	github.com/go-task/task/v3/cmd/task
 	github.com/golangci/golangci-lint/v2/cmd/golangci-lint
 	github.com/google/osv-scanner/v2/cmd/osv-scanner
 	github.com/zricethezav/gitleaks/v8
 	mvdan.cc/gofumpt
 )
+
+require github.com/failsafe-go/failsafe-go v0.9.9
 
 require (
 	4d63.com/gocheckcompilerdirectives v1.4.0 // indirect
