@@ -25,3 +25,9 @@ func TestCIStopsWhenSecretScanFails(t *testing.T) {
 		t.Fatal("expected CI to fail when the secret scan cannot run")
 	}
 }
+
+func TestCodeRequiresRules(t *testing.T) {
+	if err := Code(context.Background(), t.TempDir(), ""); err == nil {
+		t.Fatal("expected an error without a rules path")
+	}
+}

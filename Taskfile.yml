@@ -1,7 +1,7 @@
 version: "3"
 
 vars:
-  GO_PKGS: ./pkg/...
+  GO_PKGS: ./pkg/... ./internal/... ./cmd/...
 
 env:
   GOWORK: "off"
@@ -25,6 +25,14 @@ tasks:
     cmds:
       - go tool osv-scanner scan source --recursive .
 
+  code-scan:
+    desc: Scan the code with Opengrep; needs RULES=<path to your rules>
+    summary: Runs the pinned Opengrep release with rules you supply. This module ships none.
+    requires:
+      vars: [RULES]
+    cmds:
+      - go tool opengrep scan --error --config "{{.RULES}}" .
+
   ci:
     desc: Run the shared secret and vulnerability scans
     summary: Local twin of CI. Runs Gitleaks, then OSV-Scanner.
@@ -35,7 +43,7 @@ tasks:
   format:
     desc: Format Go sources with gofumpt
     cmds:
-      - go tool gofumpt -w ./pkg
+      - go tool gofumpt -w ./pkg ./internal ./cmd
 
   lint:
     desc: Run golangci-lint
