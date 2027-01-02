@@ -10,7 +10,7 @@ import (
 	"os/signal"
 	"time"
 
-	"github.com/behaviorengineering/securityconcierge/internal/opengrep"
+	"github.com/xynova-engineering/securityconcierge/internal/opengrep"
 )
 
 // downloadBudget bounds the first run, which fetches about 200 MB.
