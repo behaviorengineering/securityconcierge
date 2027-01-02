@@ -1,4 +1,4 @@
-// Package scan runs the pinned Gitleaks, OSV-Scanner and Opengrep tools without a shell.
+// Package scan runs the pinned Gitleaks, OSV-Scanner, Opengrep and ClamAV tools without a shell.
 package scan
 
 import (
@@ -25,6 +25,15 @@ func Code(ctx context.Context, dir, rules string) error {
 		return fmt.Errorf("opengrep scan: a rules path is required")
 	}
 	return run(ctx, dir, "opengrep", "scan", "--error", "--config", rules, ".")
+}
+
+// Viruses scans the file or folder at path for known viruses with the pinned ClamAV tool,
+// running from dir. A virus is an error, and so is a file too big to be scanned in full.
+func Viruses(ctx context.Context, dir, path string) error {
+	if path == "" {
+		return fmt.Errorf("clamav scan: a path to scan is required")
+	}
+	return run(ctx, dir, "clamav", "--recursive", "--infected", "--alert-exceeds-max=yes", path)
 }
 
 // CI runs the secret scan, then the vulnerability scan.

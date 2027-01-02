@@ -33,6 +33,14 @@ tasks:
     cmds:
       - go tool opengrep scan --error --config "{{.RULES}}" .
 
+  virus-scan:
+    desc: Scan a file or folder for known viruses with ClamAV; needs SCAN=<path>
+    summary: Runs the pinned ClamAV release with a virus list it updates first. Fails on a virus, and on a file too big to be scanned in full.
+    requires:
+      vars: [SCAN]
+    cmds:
+      - go tool clamav --recursive --infected --alert-exceeds-max=yes "{{.SCAN}}"
+
   ci:
     desc: Run the shared secret and vulnerability scans
     summary: Local twin of CI. Runs Gitleaks, then OSV-Scanner.

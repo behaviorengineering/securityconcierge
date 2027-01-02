@@ -1,6 +1,6 @@
 # Agents
 
-Go library that runs pinned Gitleaks, OSV-Scanner and Opengrep scans through Go Task. Humans read [README.md](README.md).
+Go library that runs pinned Gitleaks, OSV-Scanner, Opengrep and ClamAV scans through Go Task. Humans read [README.md](README.md).
 
 ## Rules
 

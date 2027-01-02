@@ -26,6 +26,12 @@ func TestCIStopsWhenSecretScanFails(t *testing.T) {
 	}
 }
 
+func TestVirusesRequiresPath(t *testing.T) {
+	if err := Viruses(context.Background(), t.TempDir(), ""); err == nil {
+		t.Fatal("expected an error without a path")
+	}
+}
+
 func TestCodeRequiresRules(t *testing.T) {
 	if err := Code(context.Background(), t.TempDir(), ""); err == nil {
 		t.Fatal("expected an error without a rules path")
