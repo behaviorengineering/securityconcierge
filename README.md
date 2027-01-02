@@ -30,6 +30,20 @@ go tool task ci
 - `virus-scan` runs ClamAV on a file or folder. It fails on a virus, and on a file too big to be scanned in full.
 - `ci` runs the secret and vulnerability scans, in that order. It does not run `code-scan`, which needs rules, or `virus-scan`, which is for files from elsewhere.
 
+## Scan another folder
+
+`secret-scan`, `vuln-scan` and `code-scan` only check the folder that holds the `Taskfile.yml`. To check code from somewhere else, such as a download, stay in this module directory and give the tools its path:
+
+```bash
+go tool gitleaks detect --no-git --redact --no-banner --source path/to/folder
+go tool osv-scanner scan source --recursive path/to/folder
+go tool opengrep scan --error --config path/to/rules path/to/folder
+go tool task virus-scan SCAN=path/to/file-or-folder
+```
+
+- `--no-git` makes Gitleaks read the files as they are. Leave it out to check the whole history of a Git repository.
+- OSV-Scanner exits with 128 when it finds no lockfile or manifest it can read. That means **nothing was checked**, not that the code is clean.
+
 ## Adopt in another repo
 
 1. Add this module as a dependency when a release exists:
