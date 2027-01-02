@@ -83,9 +83,11 @@ func TestUnpackDebKeepsOnlyWhatAScanNeeds(t *testing.T) {
 }
 
 func TestUnpackRefusesALinkOutsideItsFolder(t *testing.T) {
-	archive := deb(t, tar.Header{Name: "./usr/local/lib/libclamav.so.12", Typeflag: tar.TypeSymlink, Linkname: "../../etc/passwd"})
-	if err := unpack(context.Background(), archive, t.TempDir()); err == nil {
-		t.Fatal("expected an error")
+	for _, to := range []string{"../../etc/passwd", "/etc/passwd", ".."} {
+		archive := deb(t, tar.Header{Name: "./usr/local/lib/libclamav.so.12", Typeflag: tar.TypeSymlink, Linkname: to})
+		if err := unpack(context.Background(), archive, t.TempDir()); err == nil {
+			t.Fatalf("link to %q: expected an error", to)
+		}
 	}
 }
 

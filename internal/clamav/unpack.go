@@ -159,8 +159,12 @@ func system(ctx context.Context, program string, args ...string) error {
 }
 
 func write(dir, name string, src io.Reader) (err error) {
-	target := filepath.Join(dir, filepath.Base(filepath.FromSlash(name)))
-	dst, err := os.OpenFile(target, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o700) //nolint:gosec // Base name inside the run folder.
+	root, err := os.OpenRoot(dir)
+	if err != nil {
+		return err
+	}
+	defer func() { err = errors.Join(err, root.Close()) }()
+	dst, err := root.OpenFile(filepath.Base(filepath.FromSlash(name)), os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o700)
 	if err != nil {
 		return err
 	}
@@ -170,9 +174,14 @@ func write(dir, name string, src io.Reader) (err error) {
 }
 
 // link recreates a library's version link, which must stay inside dir.
-func link(dir, name, to string) error {
-	if filepath.Base(to) != to {
+func link(dir, name, to string) (err error) {
+	if !filepath.IsLocal(to) || filepath.Base(to) != to {
 		return fmt.Errorf("link %s points outside its folder", filepath.Base(name))
 	}
-	return os.Symlink(to, filepath.Join(dir, filepath.Base(name)))
+	root, err := os.OpenRoot(dir)
+	if err != nil {
+		return err
+	}
+	defer func() { err = errors.Join(err, root.Close()) }()
+	return root.Symlink(to, filepath.Base(filepath.FromSlash(name)))
 }
