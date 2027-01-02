@@ -6,6 +6,7 @@ tool (
 	github.com/go-task/task/v3/cmd/task
 	github.com/golangci/golangci-lint/v2/cmd/golangci-lint
 	github.com/google/osv-scanner/v2/cmd/osv-scanner
+	github.com/xynova-engineering/securityconcierge/cmd/clamav
 	github.com/xynova-engineering/securityconcierge/cmd/opengrep
 	github.com/zricethezav/gitleaks/v8
 	mvdan.cc/gofumpt
