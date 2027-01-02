@@ -29,7 +29,7 @@ go tool task ci
 1. Add this module as a dependency when a release exists:
 
 ```bash
-go get github.com/behaviorengineering/securityconcierge
+go get github.com/xynova-engineering/securityconcierge
 ```
 
 2. Pin the same tools in the consumer `go.mod`. Go does not inherit another module's `tool` lines.
@@ -38,10 +38,10 @@ go get github.com/behaviorengineering/securityconcierge
 go get -tool github.com/go-task/task/v3/cmd/task
 go get -tool github.com/zricethezav/gitleaks/v8
 go get -tool github.com/google/osv-scanner/v2/cmd/osv-scanner
-go get -tool github.com/behaviorengineering/securityconcierge/cmd/opengrep
+go get -tool github.com/xynova-engineering/securityconcierge/cmd/opengrep
 ```
 
-3. Copy the `secret-scan`, `vuln-scan`, `code-scan`, and `ci` tasks from this module's `Taskfile.yml`, or call `github.com/behaviorengineering/securityconcierge/pkg/scan` from Go.
+3. Copy the `secret-scan`, `vuln-scan`, `code-scan`, and `ci` tasks from this module's `Taskfile.yml`, or call `github.com/xynova-engineering/securityconcierge/pkg/scan` from Go.
 4. On a Windows runner, run `go tool task ci`.
 
 Keep the Gitleaks, OSV-Scanner and Opengrep pins current when those tools publish a new release.
